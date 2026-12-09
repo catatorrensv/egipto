@@ -853,3 +853,113 @@ button.pack-newcard:hover { background: rgba(45, 93, 123, 0.06); border-color: v
   .gastos-form .btn-add { width: 100%; }
   .gastos-form > div:last-child { grid-column: 1 / -1; }
 }
+
+/* ---------- Equipaje: el tiempo y la ropa ---------- */
+.wx { margin-top: 56px; }
+.wx-head h2 { font-size: clamp(1.6rem, 4vw, 2.1rem); color: var(--lapis); }
+.wx-head-2 { margin-top: 40px; }
+.wx-lede { margin: 8px 0 0; max-width: 62ch; color: var(--ink-soft); font-size: 0.95rem; }
+
+.wx-card {
+  margin-top: 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px -20px rgba(33, 48, 58, 0.5);
+  padding: 10px 22px 6px;
+}
+.wx-scale, .wx-stop { display: grid; grid-template-columns: 220px 1fr; column-gap: 24px; }
+.wx-scale {
+  position: relative;
+  padding: 6px 0 4px;
+  font-size: 0.7rem; font-weight: 600; color: var(--ink-soft);
+}
+.wx-scale span { grid-column: 2; grid-row: 1; justify-self: start; position: relative; }
+.wx-scale span:nth-child(1) { margin-left: 0; }
+.wx-scale span:nth-child(2) { margin-left: calc(33.333% - 8px); }
+.wx-scale span:nth-child(3) { margin-left: calc(66.666% - 10px); }
+.wx-scale span:nth-child(4) { justify-self: end; }
+
+.wx-list { list-style: none; margin: 0; padding: 0; }
+.wx-stop {
+  row-gap: 6px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  align-items: center;
+}
+.wx-place { grid-row: span 2; align-self: start; }
+.wx-when {
+  display: block;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ochre);
+}
+.wx-place h3 { font-size: 1.15rem; margin-top: 2px; line-height: 1.2; }
+.wx-tag {
+  display: inline-block; margin-top: 6px;
+  font-size: 0.72rem; font-weight: 600;
+  padding: 3px 9px; border-radius: 20px;
+  background: var(--lapis); color: #fff;
+}
+.wx-tag-soft { background: rgba(169, 122, 36, 0.14); color: #7d5a18; }
+.wx-tag-sea  { background: rgba(60, 110, 88, 0.14); color: var(--malachite); }
+
+.wx-range {
+  position: relative; height: 26px;
+  background:
+    linear-gradient(90deg, transparent calc(33.333% - 0.5px), var(--line) calc(33.333% - 0.5px), var(--line) calc(33.333% + 0.5px), transparent calc(33.333% + 0.5px),
+                           transparent calc(66.666% - 0.5px), var(--line) calc(66.666% - 0.5px), var(--line) calc(66.666% + 0.5px), transparent calc(66.666% + 0.5px)),
+    rgba(33, 48, 58, 0.05);
+  border-radius: 13px;
+}
+.wx-bar {
+  position: absolute; top: 3px; bottom: 3px;
+  left: calc(var(--min) * 100% / 30);
+  width: calc((var(--max) - var(--min)) * 100% / 30);
+  border-radius: 10px;
+  background: linear-gradient(90deg, #6f9bb6, #d9a441 70%, #c8693c);
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0 7px;
+  min-width: 64px;
+}
+.wx-bar b { font-size: 0.75rem; font-weight: 700; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.25); }
+.wx-body p { margin: 0; font-size: 0.88rem; color: var(--ink-soft); }
+.wx-body .wx-src { margin-top: 4px; font-size: 0.72rem; }
+.wx-src a { color: var(--ink-soft); }
+.wx-cold .wx-place h3 { color: var(--lapis); }
+
+.wx-layers {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+}
+.wx-layer {
+  --tone: var(--lapis);
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px 18px 16px 62px;
+}
+.wx-layer-cold { --tone: #44718f; }
+.wx-layer-sea  { --tone: var(--malachite); }
+.wx-layer-sun  { --tone: var(--ochre); }
+.wx-n {
+  position: absolute; left: 16px; top: 16px;
+  width: 32px; height: 32px; border-radius: 10px;
+  background: color-mix(in srgb, var(--tone) 14%, transparent); color: var(--tone);
+  font: 600 1rem 'Fraunces', serif;
+  display: flex; align-items: center; justify-content: center;
+}
+.wx-layer h3 { font-size: 1.02rem; color: var(--tone); }
+.wx-layer p { margin: 4px 0 0; font-size: 0.88rem; color: var(--ink-soft); }
+.wx-foot { margin: 14px 0 0; font-size: 0.82rem; color: var(--ink-soft); }
+
+@media (max-width: 760px) {
+  .wx-card { padding: 6px 16px 2px; }
+  .wx-scale { display: none; }
+  .wx-stop { grid-template-columns: 1fr; }
+  .wx-place { grid-row: auto; }
+  .wx-range { margin: 4px 0 2px; }
+  .wx-layers { grid-template-columns: 1fr; }
+}
