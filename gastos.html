@@ -23,93 +23,94 @@
     </div>
   </nav>
 
-  <header class="detail-hero" style="--accent: var(--malachite)">
-    <div class="wrap">
-      <a class="back" href="index.html">Volver al resumen</a>
-      <h1>Gastos</h1>
-      <p class="lede">Registro de los gastos reales del viaje, para llevar la cuenta entre Catalina y Jaume a medida que se reserva y se paga cada cosa.</p>
+  <header class="page-hero" style="--accent: var(--malachite)">
+    <div class="wrap page-hero-inner">
+      <div>
+        <p class="kicker">Cuentas del viaje</p>
+        <h1>Gastos</h1>
+        <p class="lede">Lo que se va pagando, quién lo ha pagado y quién debe a quién. Se sincroniza solo entre los móviles de Catalina y Jaume.</p>
+      </div>
+      <span class="status-pill" id="sync-status" data-state="loading">Sincronizando…</span>
     </div>
   </header>
 
-  <section class="detail-section">
+  <main class="detail-section" style="--accent: var(--malachite)">
     <div class="wrap">
 
-      <p class="sync-status" id="sync-status">🔄 Sincronizando…</p>
-
-      <div class="gastos-stats" id="gastos-stats" style="--accent: var(--malachite)">
-        <div class="gasto-stat">
-          <div class="stat-label">Total gastado</div>
-          <div class="stat-val" id="stat-total">0 €</div>
+      <div class="gastos-top">
+        <div class="total-card">
+          <p class="label">Total gastado</p>
+          <p class="big" id="stat-total">0,00 €</p>
+          <div class="cat-bar" id="cat-bar" aria-hidden="true"></div>
+          <div class="split">
+            <div><span>Pagó Catalina</span><strong id="stat-cata">0,00 €</strong></div>
+            <div><span>Pagó Jaume</span><strong id="stat-jaume">0,00 €</strong></div>
+            <div><span>A medias</span><strong id="stat-ambos">0,00 €</strong></div>
+          </div>
         </div>
-        <div class="gasto-stat">
-          <div class="stat-label">Catalina</div>
-          <div class="stat-val" id="stat-cata">0 €</div>
-        </div>
-        <div class="gasto-stat">
-          <div class="stat-label">Jaume</div>
-          <div class="stat-val" id="stat-jaume">0 €</div>
-        </div>
-        <div class="gasto-stat">
-          <div class="stat-label">Ambos / compartido</div>
-          <div class="stat-val" id="stat-ambos">0 €</div>
+        <div class="settle-box" id="settle-box">
+          <p class="label">Ajuste de cuentas</p>
+          <p id="settle-text">Añade gastos para calcular quién debe dinero a quién.</p>
+          <p class="hint">Lo pagado «a medias» no cuenta: ya está repartido.</p>
         </div>
       </div>
 
-      <div class="settle-box" id="settle-box" style="--accent: var(--malachite)">
-        <p id="settle-text">Añade gastos para calcular quién debe dinero a quién.</p>
-      </div>
-
-      <div class="gastos-form" style="--accent: var(--malachite)">
+      <form class="gastos-form" id="gastos-form">
+        <h3>Añadir un gasto</h3>
         <div class="full">
-          <label>Descripción</label>
-          <input type="text" id="g-desc" placeholder="Ej: Hotel en Hurghada">
+          <label for="g-desc">Descripción</label>
+          <input type="text" id="g-desc" placeholder="Ej: Cena en Zamalek">
         </div>
         <div>
-          <label>Categoría</label>
-          <select id="g-cat">
-            <option value="transporte">🚗 Transporte</option>
-            <option value="alojamiento">🏨 Alojamiento</option>
-            <option value="actividad">🐫 Actividad / Entrada</option>
-            <option value="comida">🍽️ Comida</option>
-            <option value="compras">🛍️ Compras</option>
-            <option value="otro">📦 Otro</option>
-          </select>
+          <label for="g-importe">Importe (€)</label>
+          <input type="number" id="g-importe" placeholder="0,00" min="0" step="0.01" inputmode="decimal">
         </div>
         <div>
-          <label>Pagado por</label>
+          <label for="g-quien">Pagado por</label>
           <select id="g-quien">
-            <option value="ambos">Ambos</option>
+            <option value="ambos">A medias</option>
             <option value="cata">Catalina</option>
             <option value="jaume">Jaume</option>
           </select>
         </div>
         <div>
-          <label>Importe (€)</label>
-          <input type="number" id="g-importe" placeholder="0.00" min="0" step="0.01">
-        </div>
-        <div>
-          <label>Día</label>
-          <select id="g-dia">
-            <option value="">— Sin especificar —</option>
-            <option value="24 dic">24 dic — Llegada a El Cairo</option>
-            <option value="25 dic">25 dic — Tour por El Cairo</option>
-            <option value="26 dic">26 dic — Giza, Menfis y Saqqara</option>
-            <option value="27 dic">27 dic — Salida al desierto</option>
-            <option value="28 dic">28 dic — Regreso a El Cairo</option>
-            <option value="29 dic">29 dic — Comienzo del crucero</option>
-            <option value="30 dic">30 dic — Crucero por el Nilo</option>
-            <option value="31 dic">31 dic — Crucero por el Nilo</option>
-            <option value="1 ene">1 ene — Traslado a Hurghada</option>
-            <option value="2 ene">2 ene — Hurghada (quad)</option>
-            <option value="3 ene">3 ene — Hurghada (snorkel)</option>
-            <option value="4 ene">4 ene — Hurghada y vuelo de regreso</option>
+          <label for="g-cat">Categoría</label>
+          <select id="g-cat">
+            <option value="transporte">Transporte</option>
+            <option value="alojamiento">Alojamiento</option>
+            <option value="actividad">Actividad / entrada</option>
+            <option value="comida">Comida</option>
+            <option value="compras">Compras</option>
+            <option value="otro">Otro</option>
           </select>
         </div>
-        <div class="full">
-          <button class="btn-add" onclick="addGasto()">+ Añadir gasto</button>
+        <div>
+          <label for="g-dia">Día</label>
+          <select id="g-dia">
+            <option value="">Sin día</option>
+            <option value="24 dic">24 dic · Llegada a El Cairo</option>
+            <option value="25 dic">25 dic · Giza, Menfis y Saqqara</option>
+            <option value="26 dic">26 dic · Tour por El Cairo</option>
+            <option value="27 dic">27 dic · Desierto Blanco</option>
+            <option value="28 dic">28 dic · Regreso a El Cairo</option>
+            <option value="29 dic">29 dic · Asuán, inicio del crucero</option>
+            <option value="30 dic">30 dic · Abu Simbel y Kom Ombo</option>
+            <option value="31 dic">31 dic · Edfu, Nochevieja</option>
+            <option value="1 ene">1 ene · Luxor y traslado al Mar Rojo</option>
+            <option value="2 ene">2 ene · Sahl Hasheesh (quad)</option>
+            <option value="3 ene">3 ene · Sahl Hasheesh (snorkel)</option>
+            <option value="4 ene">4 ene · Último día y vuelo</option>
+          </select>
         </div>
-      </div>
+        <div>
+          <button class="btn-add" type="submit">Añadir</button>
+        </div>
+      </form>
 
+      <div class="gastos-list-head">
+        <h2>Movimientos</h2>
+        <span id="gastos-count"></span>
+      </div>
       <div class="gastos-table-wrap">
         <table class="gastos-table">
           <thead>
@@ -124,11 +125,11 @@
           </thead>
           <tbody id="gastos-body"></tbody>
         </table>
-        <div id="empty-gastos" class="empty-gastos">Aún no hay gastos registrados.</div>
+        <div id="empty-gastos" class="empty-gastos"><strong>Aún no hay gastos</strong>Añade el primero con el formulario de arriba.</div>
       </div>
 
     </div>
-  </section>
+  </main>
 
   <footer>
     <div class="wrap">
@@ -152,7 +153,7 @@
           </div>
         </div>
       </div>
-      <p style="margin-top:16px;">Este cuaderno se va completando a medida que llega información nueva de cada opción.</p>
+      <p style="margin-top:16px;">Si alguna vez falla la sincronización, se puede pasar la lista a mano con Exportar / Importar.</p>
     </div>
   </footer>
 
@@ -174,19 +175,26 @@ function saveGastos(arr) {
 }
 
 const CAT_LABELS = {
-  comida: '🍽️ Comida', transporte: '🚗 Transporte', actividad: '🐫 Actividad',
-  alojamiento: '🏨 Alojamiento', compras: '🛍️ Compras', otro: '📦 Otro'
+  comida: 'Comida', transporte: 'Transporte', actividad: 'Actividad',
+  alojamiento: 'Alojamiento', compras: 'Compras', otro: 'Otro'
 };
-const QUIEN_LABELS = { ambos: 'Ambos', cata: 'Catalina', jaume: 'Jaume' };
+const CAT_COLORS = {
+  comida: '#bfe0c9', transporte: '#a9cbe0', actividad: '#f0cf8f',
+  alojamiento: '#dcb7d2', compras: '#efb1a8', otro: '#ffffff'
+};
+const QUIEN_LABELS = { ambos: 'A medias', cata: 'Catalina', jaume: 'Jaume' };
+const fmt = n => { const [i, d] = Math.abs(n).toFixed(2).split('.'); return (n < 0 ? '-' : '') + i.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ',' + d + ' €'; };
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
 
 function addGasto() {
   const desc = document.getElementById('g-desc').value.trim();
   const cat = document.getElementById('g-cat').value;
   const quien = document.getElementById('g-quien').value;
-  const importe = parseFloat(document.getElementById('g-importe').value);
+  const importe = parseFloat(String(document.getElementById('g-importe').value).replace(',', '.'));
   const dia = document.getElementById('g-dia').value;
   if (!desc || isNaN(importe) || importe <= 0) {
     alert('Añade una descripción y un importe válido.');
+    (desc ? document.getElementById('g-importe') : document.getElementById('g-desc')).focus();
     return;
   }
   const gastos = getGastos();
@@ -209,34 +217,38 @@ function deleteGasto(id) {
 function renderGastos() {
   const gastos = getGastos().filter(g => !g.deleted);
   const body = document.getElementById('gastos-body');
-  const empty = document.getElementById('empty-gastos');
-  body.innerHTML = '';
-  empty.style.display = gastos.length === 0 ? 'block' : 'none';
+  document.getElementById('empty-gastos').style.display = gastos.length === 0 ? 'block' : 'none';
+  document.querySelector('.gastos-table').style.display = gastos.length === 0 ? 'none' : '';
+  document.getElementById('gastos-count').textContent = gastos.length ? `${gastos.length} gasto${gastos.length === 1 ? '' : 's'}` : '';
 
   let total = 0, cata = 0, jaume = 0, ambos = 0;
+  const byCat = {};
   gastos.forEach(g => {
     total += g.importe;
+    byCat[g.cat] = (byCat[g.cat] || 0) + g.importe;
     if (g.quien === 'cata') cata += g.importe;
     else if (g.quien === 'jaume') jaume += g.importe;
     else ambos += g.importe;
-
-    const tr = document.createElement('tr');
-    tr.innerHTML = `
-      <td style="color:var(--ink-soft); font-size:0.82rem;">${g.dia || '—'}</td>
-      <td>${g.desc}</td>
-      <td><span class="cat-badge cat-${g.cat}">${CAT_LABELS[g.cat]}</span></td>
-      <td style="color:var(--ink-soft);">${QUIEN_LABELS[g.quien]}</td>
-      <td style="text-align:right; font-weight:700; color: var(--ochre);">${g.importe.toFixed(2)} €</td>
-      <td><button class="btn-del" onclick="deleteGasto(${g.id})">✕</button></td>
-    `;
-    body.appendChild(tr);
   });
 
-  const fmt = n => n.toFixed(2) + ' €';
+  body.innerHTML = gastos.slice().reverse().map(g => `
+    <tr>
+      <td class="g-day">${esc(g.dia || '—')}</td>
+      <td class="g-desc">${esc(g.desc)}</td>
+      <td class="g-meta"><span class="cat-badge cat-${g.cat}">${CAT_LABELS[g.cat] || ''}</span>${esc(QUIEN_LABELS[g.quien] || '')}${g.dia ? ' · ' + esc(g.dia) : ''}</td>
+      <td class="g-cat-cell"><span class="cat-badge cat-${g.cat}">${CAT_LABELS[g.cat] || ''}</span></td>
+      <td class="g-who">${esc(QUIEN_LABELS[g.quien] || '')}</td>
+      <td class="g-amount">${fmt(g.importe)}</td>
+      <td class="g-del"><button class="btn-del" onclick="deleteGasto(${g.id})" aria-label="Borrar ${esc(g.desc)}">✕</button></td>
+    </tr>`).join('');
+
   document.getElementById('stat-total').textContent = fmt(total);
   document.getElementById('stat-cata').textContent = fmt(cata);
   document.getElementById('stat-jaume').textContent = fmt(jaume);
   document.getElementById('stat-ambos').textContent = fmt(ambos);
+  document.getElementById('cat-bar').innerHTML = total
+    ? Object.entries(byCat).map(([c, v]) => `<span style="width:${v / total * 100}%; background:${CAT_COLORS[c] || '#fff'}" title="${CAT_LABELS[c]}: ${fmt(v)}"></span>`).join('')
+    : '';
 
   renderSettle(cata, jaume);
 }
@@ -246,11 +258,11 @@ function renderSettle(cata, jaume) {
   const diff = cata - jaume;
   const settle = Math.abs(diff) / 2;
   if (settle < 0.005) {
-    settleText.innerHTML = 'Cuentas igualadas — nadie debe nada.';
+    settleText.innerHTML = 'Cuentas igualadas: <strong>nadie debe nada</strong>.';
   } else if (diff > 0) {
-    settleText.innerHTML = `<strong>Jaume</strong> debe <strong>${settle.toFixed(2)} €</strong> a <strong>Catalina</strong>.`;
+    settleText.innerHTML = `<strong>Jaume</strong> debe <strong>${fmt(settle)}</strong> a <strong>Catalina</strong>.`;
   } else {
-    settleText.innerHTML = `<strong>Catalina</strong> debe <strong>${settle.toFixed(2)} €</strong> a <strong>Jaume</strong>.`;
+    settleText.innerHTML = `<strong>Catalina</strong> debe <strong>${fmt(settle)}</strong> a <strong>Jaume</strong>.`;
   }
 }
 
@@ -289,9 +301,9 @@ const JSONBIN_ID = '6a9d3611da38895dfe3f314c';
 const JSONBIN_KEY = '$2a$10$SyL.bKAGgJ6lYQzMZgRiDunkPW7GZPWH2V5Db.rBOTPYkPyAX/IRy';
 const JSONBIN_URL = `https://api.jsonbin.io/v3/b/${JSONBIN_ID}`;
 
-function setSyncStatus(text) {
+function setSyncStatus(state, text) {
   const el = document.getElementById('sync-status');
-  if (el) el.textContent = text;
+  if (el) { el.dataset.state = state; el.textContent = text; }
 }
 
 // Combina dos listas de gastos por id. Un gasto marcado como borrado en
@@ -309,7 +321,7 @@ function mergeGastos(a, b) {
 
 async function syncNow() {
   try {
-    setSyncStatus('🔄 Sincronizando…');
+    setSyncStatus('loading', 'Sincronizando…');
     const getRes = await fetch(`${JSONBIN_URL}/latest?t=${Date.now()}`, {
       headers: { 'X-Bin-Meta': 'false' }, cache: 'no-store'
     });
@@ -328,15 +340,18 @@ async function syncNow() {
     });
     if (!putRes.ok) throw new Error('No se pudo guardar en la nube');
 
-    setSyncStatus('☁️ Sincronizado con Catalina y Jaume');
+    setSyncStatus('ok', 'Sincronizado');
   } catch (e) {
-    setSyncStatus('⚠️ Sin conexión — mostrando la copia guardada en este dispositivo');
+    setSyncStatus('off', 'Sin conexión · copia de este dispositivo');
   }
 }
 
+document.getElementById('gastos-form').addEventListener('submit', e => { e.preventDefault(); addGasto(); });
 renderGastos();
 syncNow();
-setInterval(syncNow, 20000);
+setInterval(() => {
+  if (!(document.activeElement && ['INPUT', 'SELECT'].includes(document.activeElement.tagName))) syncNow();
+}, 20000);
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') syncNow();
 });

@@ -23,44 +23,78 @@
     </div>
   </nav>
 
-  <header class="hero">
+  <header class="page-hero home-hero" style="--accent: var(--ink)">
+    <div class="wrap page-hero-inner">
+      <div>
+        <p class="kicker">Catalina y Jaume · 24 dic 2026 – 4 ene 2027</p>
+        <h1>Egipto</h1>
+        <p class="lede">El Cairo y las pirámides, una noche en el desierto Blanco, crucero por el Nilo de Asuán a Luxor y unos días de playa en el Mar Rojo.</p>
+      </div>
+      <div class="hero-facts">
+        <div class="hero-fact hero-fact-strong" style="--accent: var(--ochre)">
+          <span class="hero-fact-num" id="days-left">–</span>
+          <span class="hero-fact-label" id="days-label">días para salir</span>
+        </div>
+      </div>
+    </div>
     <div class="wrap">
-      <h1>Egipto</h1>
-      <p>Catalina y Jaume, del 24 de diciembre de 2026 al 4 de enero de 2027. El Cairo, desierto Blanco, crucero por el Nilo y Mar Rojo.</p>
-      <svg class="nile" viewBox="0 0 640 90" fill="none" xmlns="http://www.w3.org/2000/svg" role="presentation">
-        <path d="M8 70 C 120 20, 220 90, 340 45 S 520 10, 632 55" stroke="#a97a24" stroke-width="2"/>
-        <circle cx="60" cy="58" r="4" fill="#2d5d7b"/>
-        <circle cx="300" cy="55" r="4" fill="#a23e33"/>
-        <circle cx="470" cy="24" r="4" fill="#3c6e58"/>
-        <circle cx="600" cy="48" r="4" fill="#a97a24"/>
+      <svg class="nile" viewBox="0 0 720 110" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ruta: El Cairo, desierto Blanco, Nilo y Mar Rojo">
+        <path d="M10 78 C 130 28, 230 98, 360 54 S 560 18, 710 62" stroke="#a97a24" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M10 78 C 130 28, 230 98, 360 54 S 560 18, 710 62" stroke="#a97a24" stroke-width="10" stroke-opacity="0.12" stroke-linecap="round"/>
+        <circle cx="70" cy="60" r="7" fill="#ece0c4" stroke="#2d5d7b" stroke-width="4"/>
+        <text x="70" y="98" text-anchor="middle">El Cairo</text>
+        <circle cx="250" cy="76" r="7" fill="#ece0c4" stroke="#a97a24" stroke-width="4"/>
+        <text x="250" y="38" text-anchor="middle">Desierto Blanco</text>
+        <circle cx="470" cy="36" r="7" fill="#ece0c4" stroke="#a23e33" stroke-width="4"/>
+        <text x="470" y="74" text-anchor="middle">Nilo</text>
+        <circle cx="660" cy="52" r="7" fill="#ece0c4" stroke="#3c6e58" stroke-width="4"/>
+        <text x="660" y="90" text-anchor="middle">Mar Rojo</text>
       </svg>
-      <p class="updated">Actualizado por última vez: 9 de diciembre de 2026. Descartada la opción de agencia (Zafiro Hotels); el viaje va por libre.</p>
     </div>
   </header>
 
-  <section class="detail-section" style="border-bottom: 1px solid var(--line);">
+  <section class="detail-section">
     <div class="wrap">
-      <div class="detail-meta" style="margin-top: 0;">
-        <div>
-          <p class="label">Viajeros</p>
-          <p class="value">Catalina y Jaume</p>
-        </div>
-        <div>
+      <div class="stat-row">
+        <div class="stat">
           <p class="label">Duración</p>
-          <p class="value">12 días / 13 noches</p>
+          <p class="value">12 días</p>
+          <p class="sub">11 noches de hotel, crucero y campamento</p>
         </div>
-        <div>
-          <p class="label">Salida</p>
-          <p class="value">24 dic 2026</p>
+        <div class="stat">
+          <p class="label">Ida</p>
+          <p class="value">24 dic</p>
+          <p class="sub">PMI 13:45 → CAI 21:10</p>
         </div>
-        <div>
-          <p class="label">Regreso</p>
-          <p class="value">4 ene 2027</p>
+        <div class="stat">
+          <p class="label">Vuelta</p>
+          <p class="value">4 ene</p>
+          <p class="sub">CAI 22:30 → PMI 07:45 (5 ene)</p>
         </div>
-        <div>
-          <p class="label">Coste previsto (2 pax)</p>
-          <p class="value">5.378 € · 5.529 € con actividades del Mar Rojo</p>
+        <div class="stat">
+          <p class="label">Coste reservado</p>
+          <p class="value">5.378 €</p>
+          <p class="sub">2.689 € por persona · 5.529 € con actividades del Mar Rojo</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="detail-section">
+    <div class="wrap">
+      <div class="shortcuts">
+        <a class="shortcut" href="viaje-a-medida.html" style="--accent: var(--carnelian)">
+          <h3>Viaje a medida</h3>
+          <p>Vuelos, hoteles, crucero día a día, códigos de reserva, teléfonos y presupuesto.</p>
+        </a>
+        <a class="shortcut" href="gastos.html" style="--accent: var(--malachite)">
+          <h3>Gastos</h3>
+          <p>Lo que se va pagando y quién debe a quién. Sincronizado entre los dos.</p>
+        </a>
+        <a class="shortcut" href="equipaje.html" style="--accent: var(--lapis)">
+          <h3>Equipaje</h3>
+          <p>Lista para hacer la maleta, con lo compartido y lo de cada uno.</p>
+        </a>
       </div>
     </div>
   </section>
@@ -68,33 +102,39 @@
   <section class="detail-section">
     <div class="wrap">
       <h2>La ruta</h2>
-      <ul class="day-list">
-        <li>
-          <p class="day-date">24–27 dic</p>
-          <div><p class="day-title">El Cairo</p><p class="day-body">Llegada y check-in en el Lacasa Zamalek. Giza, Menfis y Saqqara (25/12, 8:00) y tour por la ciudad (26/12, 7:00).</p></div>
+      <ol class="route">
+        <li style="--stop: var(--lapis)">
+          <span class="when">24–27 dic</span>
+          <p class="where">El Cairo <span class="nights">3 noches</span></p>
+          <p class="what">Lacasa Zamalek. Giza, Menfis y Saqqara el 25 (8:00) y tour por la ciudad el 26 (7:00).</p>
         </li>
-        <li>
-          <p class="day-date">27–28 dic</p>
-          <div><p class="day-title">Desierto Blanco / Bahariya</p><p class="day-body">Salida desde El Cairo a las 07:00, noche en campamento y regreso a la ciudad al día siguiente.</p></div>
+        <li style="--stop: var(--ochre)">
+          <span class="when">27–28 dic</span>
+          <p class="where">Desierto Blanco y Bahariya <span class="nights">1 noche</span></p>
+          <p class="what">Salida a las 07:00 desde El Cairo y noche en campamento bajo las estrellas.</p>
         </li>
-        <li>
-          <p class="day-date">28–29 dic</p>
-          <div><p class="day-title">El Cairo</p><p class="day-body">Noche extra en el Amon Ra Boutique Hotel antes de embarcar en el crucero.</p></div>
+        <li style="--stop: var(--lapis)">
+          <span class="when">28–29 dic</span>
+          <p class="where">Guiza <span class="nights">1 noche</span></p>
+          <p class="what">Amon Ra Boutique Hotel, frente a las pirámides, antes de volar a Asuán.</p>
         </li>
-        <li>
-          <p class="day-date">29 dic – 1 ene</p>
-          <div><p class="day-title">Crucero por el Nilo</p><p class="day-body">3 noches: Asuán, Abu Simbel, Kom Ombo, Edfu, Luxor y globo aerostático al amanecer.</p></div>
+        <li style="--stop: var(--carnelian)">
+          <span class="when">29 dic – 1 ene</span>
+          <p class="where">Crucero por el Nilo <span class="nights">3 noches</span></p>
+          <p class="what">Asuán, Abu Simbel, Kom Ombo, Edfu y Luxor, con globo al amanecer. Nochevieja a bordo.</p>
         </li>
-        <li>
-          <p class="day-date">1–4 ene</p>
-          <div><p class="day-title">Sahl Hasheesh (Mar Rojo)</p><p class="day-body">3 noches en Al Kasr Sahl Hasheesh, todo incluido (679,68 €). Quad y observación de estrellas, snorkel en Isla Giftun, y una tercera actividad por confirmar.</p></div>
+        <li style="--stop: var(--malachite)">
+          <span class="when">1–4 ene</span>
+          <p class="where">Sahl Hasheesh, Mar Rojo <span class="nights">3 noches</span></p>
+          <p class="what">Al Kasr Sahl Hasheesh, todo incluido. Quad y estrellas (2/1) y snorkel en Isla Giftun (3/1).</p>
         </li>
-        <li>
-          <p class="day-date">4 ene</p>
-          <div><p class="day-title">Vuelo de regreso</p><p class="day-body">CAI → BCN → PMI, salida 22:30.</p></div>
+        <li style="--stop: var(--ink)">
+          <span class="when">4 ene, 22:30</span>
+          <p class="where">Vuelta a casa</p>
+          <p class="what">El Cairo → Barcelona → Palma, llegada el 5 a las 07:45.</p>
         </li>
-      </ul>
-      <p style="margin-top: 20px;"><a class="detail-link" href="viaje-a-medida.html" style="color: var(--carnelian);">Ver el itinerario completo día a día →</a></p>
+      </ol>
+      <p style="margin-top: 24px;"><a class="detail-link" href="viaje-a-medida.html" style="color: var(--carnelian);">Ver el itinerario completo día a día →</a></p>
     </div>
   </section>
 
@@ -102,25 +142,37 @@
     <div class="wrap">
       <h2>Qué queda pendiente</h2>
       <div class="alert" role="note">
-        <p><strong>🖨️ Llevar IMPRESO:</strong></p>
-        <p>Billete de avión de ida y vuelta (o salida del país) · Confirmación de las reservas de alojamiento o itinerario de viaje · Visado.</p>
+        <p><strong>Llevar impreso:</strong> billetes de avión de ida y vuelta, confirmaciones de las reservas y visado.</p>
       </div>
-      <ul class="notes-list">
+      <ul class="todo-list">
         <li>Confirmar punto de recogida, hora y medio del traslado al crucero (29/12).</li>
-        <li>Reservar el transfer Luxor → Sahl Hasheesh, recogida 01/01 a las 15:00 en el Winter Palace Hotel (aprox. 60 €).</li>
+        <li>Reservar el transfer Luxor → Sahl Hasheesh: recogida el 01/01 a las 15:00 en el Winter Palace Hotel (aprox. 60 €).</li>
         <li>Definir y reservar la tercera actividad en Hurghada.</li>
-        <li>Elegir plan y contratar el seguro de viaje (candidato: IATI Seguros), gestionar visado y decidir SIM/eSIM.</li>
-        <li>Calcular el presupuesto total y el coste definitivo por persona.</li>
+        <li>Elegir plan y contratar el seguro de viaje (candidato: IATI Seguros).</li>
+        <li>Gestionar el visado y decidir SIM o eSIM.</li>
       </ul>
-      <p style="margin-top: 20px;"><a class="detail-link" href="viaje-a-medida.html" style="color: var(--carnelian);">Ver todos los detalles y el presupuesto →</a></p>
+      <p class="updated">Actualizado el 9 de diciembre de 2026. El viaje va por libre (descartada la agencia Zafiro Hotels).</p>
     </div>
   </section>
 
   <footer>
     <div class="wrap">
-      <p>Este cuaderno se va completando a medida que llega información nueva del viaje.</p>
+      <p>Cuaderno del viaje de Catalina y Jaume. Se va completando a medida que se cierran reservas.</p>
     </div>
   </footer>
+
+<script>
+(function () {
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const days = Math.round((new Date(2026, 11, 24) - today) / 86400000);
+  const num = document.getElementById('days-left'), label = document.getElementById('days-label');
+  if (days > 1) { num.textContent = days; }
+  else if (days === 1) { num.textContent = '1'; label.textContent = 'día: ¡mañana!'; }
+  else if (days === 0) { num.textContent = 'Hoy'; label.textContent = 'salís hacia El Cairo'; }
+  else if (days >= -11) { num.textContent = 'Día ' + (1 - days); label.textContent = 'del viaje'; }
+  else { num.textContent = '✓'; label.textContent = 'viaje hecho'; }
+})();
+</script>
 
 </body>
 </html>
