@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="pack-page">
 
   <nav class="topnav">
     <div class="wrap nav-inner">
@@ -23,47 +23,92 @@
     </div>
   </nav>
 
-  <header class="detail-hero" style="--accent: var(--lapis)">
-    <div class="wrap">
-      <a class="back" href="index.html">Volver al resumen</a>
-      <h1>Equipaje</h1>
-      <p class="lede">Lista de cosas a llevar, por secciones. Las cosas compartidas las lleva Catalina para los dos; la ropa y los outfits, cada uno los suyos. Marca cada cosa cuando ya la tengas.</p>
+  <header class="pack-hero">
+    <div class="wrap pack-hero-inner">
+      <div>
+        <p class="pack-kicker">Antes de salir</p>
+        <h1>Equipaje</h1>
+        <p class="lede">Lo compartido lo lleva Catalina para los dos; la ropa, cada uno la suya. Marcad cada cosa cuando ya esté en la maleta.</p>
+      </div>
+      <div class="pack-hero-facts">
+        <div class="pack-fact pack-fact-count">
+          <span class="pack-fact-num" id="days-left">–</span>
+          <span class="pack-fact-label" id="days-label">días para salir</span>
+        </div>
+        <div class="pack-fact">
+          <span class="pack-fact-num">25<small>kg</small></span>
+          <span class="pack-fact-label">una sola maleta facturada para los dos</span>
+        </div>
+      </div>
     </div>
   </header>
 
-  <section class="detail-section">
-    <div class="wrap" style="--accent: var(--lapis)">
+  <main class="wrap pack-main" style="--accent: var(--lapis)">
 
-      <p class="sync-status" id="sync-status">🔄 Sincronizando…</p>
-
-      <div class="pack-summary">
-        <div class="pack-progress">
-          <div class="pack-progress-text"><strong id="prog-done">0</strong> de <span id="prog-total">0</span> preparadas</div>
-          <div class="pack-bar"><div class="pack-bar-fill" id="prog-bar"></div></div>
-        </div>
-        <div class="pack-filters" role="group" aria-label="Filtrar por persona">
-          <button class="pack-filter active" data-filter="todos">Todo</button>
-          <button class="pack-filter" data-filter="ambos">Compartido</button>
-          <button class="pack-filter" data-filter="cata">Catalina</button>
-          <button class="pack-filter" data-filter="jaume">Jaume</button>
-          <label class="pack-hide"><input type="checkbox" id="hide-done"> Ocultar lo que ya tengo</label>
+    <section class="pack-overview" aria-label="Progreso">
+      <div class="pack-ring-wrap">
+        <svg class="pack-ring" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="52" class="pack-ring-bg"/>
+          <circle cx="60" cy="60" r="52" class="pack-ring-fg" id="ring-fg"/>
+        </svg>
+        <div class="pack-ring-text">
+          <strong id="prog-pct">0%</strong>
+          <span><span id="prog-done">0</span> de <span id="prog-total">0</span></span>
         </div>
       </div>
 
-      <form class="pack-new-section" id="new-section-form">
-        <input type="text" id="new-section-name" placeholder="Nueva sección (ej: Neceser, Accesorios, Snorkel…)" aria-label="Nombre de la nueva sección">
-        <button class="btn-add" type="submit">+ Añadir sección</button>
-      </form>
+      <div class="pack-people" role="group" aria-label="Filtrar por persona">
+        <button class="pack-person active" data-filter="todos">
+          <span class="pack-person-name">Todo</span>
+          <span class="pack-person-count" data-count="todos">0/0</span>
+          <span class="pack-mini"><span data-bar="todos"></span></span>
+        </button>
+        <button class="pack-person" data-filter="ambos" style="--who: var(--ink-soft)">
+          <span class="pack-person-name"><i class="dot"></i>Compartido</span>
+          <span class="pack-person-count" data-count="ambos">0/0</span>
+          <span class="pack-mini"><span data-bar="ambos"></span></span>
+        </button>
+        <button class="pack-person" data-filter="cata" style="--who: var(--carnelian)">
+          <span class="pack-person-name"><i class="dot"></i>Catalina</span>
+          <span class="pack-person-count" data-count="cata">0/0</span>
+          <span class="pack-mini"><span data-bar="cata"></span></span>
+        </button>
+        <button class="pack-person" data-filter="jaume" style="--who: var(--lapis)">
+          <span class="pack-person-name"><i class="dot"></i>Jaume</span>
+          <span class="pack-person-count" data-count="jaume">0/0</span>
+          <span class="pack-mini"><span data-bar="jaume"></span></span>
+        </button>
+      </div>
+    </section>
 
-      <div class="pack-grid" id="pack-grid"></div>
-      <div id="empty-pack" class="empty-gastos" style="display:none;">Aún no hay secciones. Crea la primera arriba.</div>
-
+    <div class="pack-toolbar">
+      <label class="pack-switch">
+        <input type="checkbox" id="hide-done">
+        <span class="pack-switch-track" aria-hidden="true"></span>
+        Ocultar lo que ya está
+      </label>
+      <span class="pack-sync" id="sync-status" data-state="loading">Sincronizando…</span>
     </div>
-  </section>
+
+    <details class="pack-tips">
+      <summary>Cosas a tener en cuenta para Egipto en diciembre</summary>
+      <ul>
+        <li><strong>Enchufes:</strong> tipo C y F, como en España. No hace falta adaptador.</li>
+        <li><strong>Frío de noche:</strong> de día 20–25 °C, pero en el desierto Blanco la noche baja a 5 °C o menos. Llevad forro polar.</li>
+        <li><strong>Templos y mezquitas:</strong> hombros y rodillas cubiertos. Un pañuelo grande sirve para todo.</li>
+        <li><strong>Propinas:</strong> llevad billetes pequeños (libras egipcias o dólares). Se dan en todas partes.</li>
+        <li><strong>Equipaje de mano:</strong> powerbank y medicinas siempre en cabina, nunca en la facturada.</li>
+        <li><strong>Crucero:</strong> el 31/12 es Nochevieja a bordo. Algo arreglado para la cena.</li>
+      </ul>
+    </details>
+
+    <div class="pack-grid" id="pack-grid"></div>
+
+  </main>
 
   <footer>
     <div class="wrap">
-      <p>Toca la etiqueta de persona de cada cosa para cambiar de quién es (Compartido → Catalina → Jaume).</p>
+      <p>Se sincroniza solo entre los móviles de Catalina y Jaume. Toca la etiqueta de cada cosa para cambiar de quién es.</p>
     </div>
   </footer>
 
@@ -71,33 +116,108 @@
 const PACK_KEY = 'egipto_equipaje';
 const OWNERS = ['ambos', 'cata', 'jaume'];
 const OWNER_LABELS = { ambos: 'Compartido', cata: 'Catalina', jaume: 'Jaume' };
+const OWNER_SHORT  = { ambos: 'Los dos', cata: 'Catalina', jaume: 'Jaume' };
+const TRIP_START = new Date(2026, 11, 24);
 
-// Secciones iniciales (ids fijos para que no se dupliquen al sincronizar)
-const SEED = {
-  sections: [
-    { id: 's-documentacion', name: 'Documentación', order: 1, updatedAt: 1 },
-    { id: 's-neceser',       name: 'Neceser',       order: 2, updatedAt: 1 },
-    { id: 's-botiquin',      name: 'Botiquín',      order: 3, updatedAt: 1 },
-    { id: 's-electronica',   name: 'Electrónica',   order: 4, updatedAt: 1 },
-    { id: 's-accesorios',    name: 'Accesorios',    order: 5, updatedAt: 1 },
-    { id: 's-outfits',       name: 'Outfits',       order: 6, updatedAt: 1 }
-  ],
-  items: []
+const ICONS = {
+  's-documentacion': '<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/>',
+  's-neceser':       '<path d="M10 3h4v3h-4z"/><path d="M8 6h8l1 4v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-9z"/><path d="M7 12h10"/>',
+  's-botiquin':      '<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M9 6V4h6v2"/><path d="M12 10v6M9 13h6"/>',
+  's-electronica':   '<path d="M13 2 5 14h6l-1 8 8-12h-6z"/>',
+  's-accesorios':    '<circle cx="6.5" cy="14" r="3.5"/><circle cx="17.5" cy="14" r="3.5"/><path d="M10 14h4M3 13l2-6M21 13l-2-6"/>',
+  's-outfits':       '<path d="M8 3 4 6l2 4 2-1v12h8V9l2 1 2-4-4-3c0 2-2 3-4 3S8 5 8 3z"/>',
+  default:           '<path d="M6 8h12l-1 13H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'
 };
+const SVG_EDIT  = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>';
+const SVG_TRASH = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 7V4h4v3M6 7l1 13h10l1-13"/></svg>';
+const SVG_X     = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+
+// Secciones y cosas iniciales (ids fijos para que no se dupliquen al sincronizar)
+const SEED_SECTIONS = [
+  { id: 's-documentacion', name: 'Documentación', order: 1 },
+  { id: 's-neceser',       name: 'Neceser',       order: 2 },
+  { id: 's-botiquin',      name: 'Botiquín',      order: 3 },
+  { id: 's-electronica',   name: 'Electrónica',   order: 4 },
+  { id: 's-accesorios',    name: 'Accesorios',    order: 5 },
+  { id: 's-outfits',       name: 'Outfits',       order: 6 }
+];
+const SEED_ITEMS = [
+  ['s-documentacion', 'Pasaportes (más de 6 meses de validez)'],
+  ['s-documentacion', 'Visado impreso (o 25 USD en efectivo para pagarlo al llegar)'],
+  ['s-documentacion', 'Billetes de avión impresos'],
+  ['s-documentacion', 'Reservas de hoteles, desierto y crucero impresas'],
+  ['s-documentacion', 'Póliza del seguro de viaje'],
+  ['s-documentacion', 'Tarjetas sin comisión en el extranjero'],
+  ['s-documentacion', 'Efectivo y billetes pequeños para propinas'],
+  ['s-documentacion', 'Foto de los pasaportes en el móvil'],
+  ['s-neceser', 'Cepillos y pasta de dientes'],
+  ['s-neceser', 'Champú y gel en formato viaje'],
+  ['s-neceser', 'Desodorante'],
+  ['s-neceser', 'Protector solar alto'],
+  ['s-neceser', 'After sun'],
+  ['s-neceser', 'Crema hidratante y cacao labial'],
+  ['s-neceser', 'Toallitas húmedas y pañuelos de papel'],
+  ['s-neceser', 'Gel hidroalcohólico'],
+  ['s-botiquin', 'Antidiarreico (Fortasec)'],
+  ['s-botiquin', 'Sales de rehidratación oral'],
+  ['s-botiquin', 'Paracetamol e ibuprofeno'],
+  ['s-botiquin', 'Antihistamínico'],
+  ['s-botiquin', 'Biodramina (barco y globo)'],
+  ['s-botiquin', 'Repelente de mosquitos'],
+  ['s-botiquin', 'Tiritas y Compeed'],
+  ['s-electronica', 'Cargadores de los móviles'],
+  ['s-electronica', 'Powerbank (en cabina)'],
+  ['s-electronica', 'Cable USB-C de repuesto'],
+  ['s-electronica', 'Auriculares'],
+  ['s-electronica', 'Linterna frontal para el desierto'],
+  ['s-accesorios', 'Gafas de sol'],
+  ['s-accesorios', 'Gorra o sombrero'],
+  ['s-accesorios', 'Pañuelo o buff para el polvo del desierto'],
+  ['s-accesorios', 'Bolso cruzado o riñonera'],
+  ['s-accesorios', 'Botella reutilizable'],
+  ['s-accesorios', 'Bolsa estanca para el snorkel'],
+  ['s-accesorios', 'Candado para la maleta'],
+  ['s-accesorios', 'Bolsa para la ropa sucia'],
+  ...['cata', 'jaume'].flatMap(o => [
+    ['s-outfits', 'Forro polar para la noche del desierto', o],
+    ['s-outfits', 'Chaqueta ligera o cortavientos', o],
+    ['s-outfits', 'Camisetas y pantalones ligeros', o],
+    ['s-outfits', 'Algo que cubra hombros y rodillas (templos)', o],
+    ['s-outfits', 'Bañador', o],
+    ['s-outfits', 'Zapatillas cómodas para caminar', o],
+    ['s-outfits', 'Chanclas', o],
+    ['s-outfits', 'Pijama, ropa interior y calcetines', o],
+    ['s-outfits', 'Look para Nochevieja en el crucero', o]
+  ])
+].map(([sectionId, text, owner], n) => ({
+  id: 'seed-' + sectionId.slice(2) + '-' + (owner ? owner + '-' : '') + n,
+  sectionId, text, owner: owner || 'ambos', checked: false, updatedAt: 1
+}));
 
 let filter = 'todos';
 let hideDone = false;
+let addingSection = false;
 
 function uid(prefix) { return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
 function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
 
+// Añade lo que falte de la lista inicial sin tocar lo que ya hay (ni resucitar lo borrado)
+function withSeed(d) {
+  const sIds = new Set(d.sections.map(s => s.id));
+  SEED_SECTIONS.forEach(s => { if (!sIds.has(s.id)) d.sections.push({ ...s, updatedAt: 1 }); });
+  const deadSections = new Set(d.sections.filter(s => s.deleted).map(s => s.id));
+  const iIds = new Set(d.items.map(i => i.id));
+  SEED_ITEMS.forEach(i => { if (!iIds.has(i.id) && !deadSections.has(i.sectionId)) d.items.push({ ...i }); });
+  return d;
+}
+
 function getData() {
-  const stored = localStorage.getItem(PACK_KEY);
-  if (stored === null) { saveData(SEED); return JSON.parse(JSON.stringify(SEED)); }
+  let d;
   try {
-    const d = JSON.parse(stored);
-    return { sections: d.sections || [], items: d.items || [] };
-  } catch (e) { return JSON.parse(JSON.stringify(SEED)); }
+    const stored = JSON.parse(localStorage.getItem(PACK_KEY));
+    d = { sections: (stored && stored.sections) || [], items: (stored && stored.items) || [] };
+  } catch (e) { d = { sections: [], items: [] }; }
+  return withSeed(d);
 }
 function saveData(d) { localStorage.setItem(PACK_KEY, JSON.stringify(d)); }
 
@@ -118,12 +238,11 @@ function addSection(name) {
   });
 }
 function renameSection(id) {
-  const d = getData();
-  const s = d.sections.find(x => x.id === id);
+  const s = getData().sections.find(x => x.id === id);
   if (!s) return;
   const name = prompt('Nuevo nombre de la sección:', s.name);
   if (!name || !name.trim()) return;
-  mutate(d2 => { const s2 = d2.sections.find(x => x.id === id); s2.name = name.trim(); s2.updatedAt = Date.now(); });
+  mutate(d => { const s2 = d.sections.find(x => x.id === id); s2.name = name.trim(); s2.updatedAt = Date.now(); });
 }
 function deleteSection(id) {
   const d = getData();
@@ -152,85 +271,136 @@ function cycleOwner(id) {
 function deleteItem(id) {
   mutate(d => { const i = d.items.find(x => x.id === id); i.deleted = true; i.updatedAt = Date.now(); });
 }
+function cycleDraftOwner(btn) {
+  const next = OWNERS[(OWNERS.indexOf(btn.dataset.owner) + 1) % OWNERS.length];
+  btn.dataset.owner = next;
+  btn.className = 'owner-chip owner-' + next;
+  btn.textContent = OWNER_SHORT[next];
+}
 
 /* ---------- Pintar ---------- */
+
+function renderOverview(items) {
+  const count = who => {
+    const list = items.filter(i => who === 'todos' || i.owner === who);
+    return [list.filter(i => i.checked).length, list.length];
+  };
+  ['todos', ...OWNERS].forEach(who => {
+    const [done, total] = count(who);
+    document.querySelector(`[data-count="${who}"]`).textContent = `${done}/${total}`;
+    document.querySelector(`[data-bar="${who}"]`).style.width = total ? (done / total * 100) + '%' : '0';
+  });
+  const [done, total] = count(filter);
+  const pct = total ? Math.round(done / total * 100) : 0;
+  document.getElementById('prog-done').textContent = done;
+  document.getElementById('prog-total').textContent = total;
+  document.getElementById('prog-pct').textContent = pct + '%';
+  const C = 2 * Math.PI * 52;
+  const ring = document.getElementById('ring-fg');
+  ring.style.strokeDasharray = C;
+  ring.style.strokeDashoffset = C * (1 - (total ? done / total : 0));
+  ring.classList.toggle('full', total > 0 && done === total);
+}
 
 function render() {
   const d = getData();
   const sections = d.sections.filter(s => !s.deleted).sort((a, b) => (a.order || 0) - (b.order || 0));
-  const items = d.items.filter(i => !i.deleted);
+  const live = new Set(sections.map(s => s.id));
+  const items = d.items.filter(i => !i.deleted && live.has(i.sectionId));
   const grid = document.getElementById('pack-grid');
 
-  // Recordar qué inputs estaban escritos / enfocados para no perderlos al repintar
+  // Recordar lo que se estaba escribiendo para no perderlo al repintar
   const drafts = {};
   grid.querySelectorAll('.pack-add').forEach(f => {
-    drafts[f.dataset.section] = { text: f.querySelector('input').value, owner: f.querySelector('select').value };
+    drafts[f.dataset.section] = { text: f.querySelector('input').value, owner: f.querySelector('.owner-chip').dataset.owner };
   });
-  const focusedSection = document.activeElement && document.activeElement.closest('.pack-add')
-    ? document.activeElement.closest('.pack-add').dataset.section : null;
+  const act = document.activeElement;
+  const focusedSection = act && act.closest && act.closest('.pack-add') ? act.closest('.pack-add').dataset.section : null;
+  const newSectionDraft = grid.querySelector('#new-section-name') ? grid.querySelector('#new-section-name').value : '';
 
-  // Progreso (según el filtro de persona)
-  const scoped = items.filter(i => filter === 'todos' || i.owner === filter);
-  const done = scoped.filter(i => i.checked).length;
-  document.getElementById('prog-done').textContent = done;
-  document.getElementById('prog-total').textContent = scoped.length;
-  document.getElementById('prog-bar').style.width = scoped.length ? (done / scoped.length * 100) + '%' : '0%';
+  renderOverview(items);
 
-  document.getElementById('empty-pack').style.display = sections.length ? 'none' : 'block';
-
-  grid.innerHTML = sections.map(s => {
+  const cards = sections.map(s => {
     const all = items.filter(i => i.sectionId === s.id && (filter === 'todos' || i.owner === filter));
     const sDone = all.filter(i => i.checked).length;
+    const complete = all.length > 0 && sDone === all.length;
     const visible = all
       .filter(i => !(hideDone && i.checked))
-      .sort((a, b) => OWNERS.indexOf(a.owner) - OWNERS.indexOf(b.owner));
+      .sort((a, b) => a.checked - b.checked);
     const defaultOwner = filter !== 'todos' ? filter : (s.id === 's-outfits' ? 'cata' : 'ambos');
     const draft = drafts[s.id] || { text: '', owner: defaultOwner };
 
+    const mixed = filter === 'todos' && new Set(visible.map(i => i.owner)).size > 1;
+    const groups = mixed
+      ? OWNERS.map(o => [o, visible.filter(i => i.owner === o)]).filter(([, l]) => l.length)
+      : [[null, visible]];
     const list = visible.length
-      ? `<ul class="pack-items">${visible.map(i => `
+      ? groups.map(([o, group]) => `${o ? `<p class="pack-group owner-text-${o}">${OWNER_LABELS[o]}</p>` : ''}<ul class="pack-items">${group.map(i => `
           <li class="pack-item${i.checked ? ' done' : ''}">
             <label class="pack-check">
               <input type="checkbox" ${i.checked ? 'checked' : ''} onchange="toggleItem('${i.id}')">
-              <span>${esc(i.text)}</span>
+              <span class="pack-box" aria-hidden="true"></span>
+              <span class="pack-text">${esc(i.text)}</span>
             </label>
-            <button class="owner-badge owner-${i.owner}" onclick="cycleOwner('${i.id}')" title="Cambiar de quién es">${OWNER_LABELS[i.owner]}</button>
-            <button class="btn-del" onclick="deleteItem('${i.id}')" aria-label="Borrar ${esc(i.text)}">✕</button>
-          </li>`).join('')}</ul>`
-      : `<p class="pack-empty">${all.length ? 'Todo preparado ✓' : 'Sin cosas todavía.'}</p>`;
+            <button class="owner-chip owner-${i.owner}" onclick="cycleOwner('${i.id}')" title="Cambiar de quién es">${OWNER_SHORT[i.owner]}</button>
+            <button class="pack-del" onclick="deleteItem('${i.id}')" aria-label="Borrar ${esc(i.text)}">${SVG_X}</button>
+          </li>`).join('')}</ul>`).join('')
+      : `<p class="pack-empty">${complete ? 'Todo en la maleta.' : 'Nada por aquí todavía.'}</p>`;
 
     return `
-      <div class="pack-card${all.length && sDone === all.length ? ' complete' : ''}">
-        <div class="pack-head">
+      <article class="pack-card${complete ? ' complete' : ''}">
+        <header class="pack-head">
+          <span class="pack-ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[s.id] || ICONS.default}</svg></span>
           <h3>${esc(s.name)}</h3>
-          <span class="pack-count">${sDone}/${all.length}</span>
+          <span class="pack-count">${complete ? '✓ ' : ''}${sDone}/${all.length}</span>
           <div class="pack-actions">
-            <button class="pack-icon" onclick="renameSection('${s.id}')" title="Renombrar sección" aria-label="Renombrar ${esc(s.name)}">✎</button>
-            <button class="pack-icon" onclick="deleteSection('${s.id}')" title="Borrar sección" aria-label="Borrar ${esc(s.name)}">🗑</button>
+            <button class="pack-icon" onclick="renameSection('${s.id}')" title="Renombrar" aria-label="Renombrar ${esc(s.name)}">${SVG_EDIT}</button>
+            <button class="pack-icon" onclick="deleteSection('${s.id}')" title="Borrar sección" aria-label="Borrar ${esc(s.name)}">${SVG_TRASH}</button>
           </div>
-        </div>
+        </header>
+        <div class="pack-cardbar"><span style="width:${all.length ? sDone / all.length * 100 : 0}%"></span></div>
         ${list}
         <form class="pack-add" data-section="${s.id}">
-          <input type="text" placeholder="Añadir…" value="${esc(draft.text)}" aria-label="Añadir a ${esc(s.name)}">
-          <select aria-label="De quién es">
-            ${OWNERS.map(o => `<option value="${o}" ${draft.owner === o ? 'selected' : ''}>${OWNER_LABELS[o]}</option>`).join('')}
-          </select>
-          <button class="btn-add" type="submit">+</button>
+          <input type="text" placeholder="Añadir a ${esc(s.name.toLowerCase())}…" value="${esc(draft.text)}" aria-label="Añadir a ${esc(s.name)}">
+          <button type="button" class="owner-chip owner-${draft.owner}" data-owner="${draft.owner}" onclick="cycleDraftOwner(this)" title="De quién es (toca para cambiar)">${OWNER_SHORT[draft.owner]}</button>
+          <button class="pack-plus" type="submit" aria-label="Añadir">+</button>
         </form>
-      </div>`;
-  }).join('');
+      </article>`;
+  });
+
+  cards.push(addingSection
+    ? `<form class="pack-card pack-newcard editing" id="new-section-form">
+         <input type="text" id="new-section-name" placeholder="Nombre de la sección" aria-label="Nombre de la nueva sección" value="${esc(newSectionDraft)}">
+         <div class="pack-newcard-actions">
+           <button type="button" class="pack-ghost" onclick="addingSection=false; render()">Cancelar</button>
+           <button type="submit" class="pack-solid">Crear sección</button>
+         </div>
+       </form>`
+    : `<button class="pack-card pack-newcard" onclick="addingSection=true; render(); document.getElementById('new-section-name').focus()">
+         <span>+</span>Nueva sección
+       </button>`);
+
+  grid.innerHTML = cards.join('');
 
   grid.querySelectorAll('.pack-add').forEach(f => {
     f.addEventListener('submit', e => {
       e.preventDefault();
       const text = f.querySelector('input').value.trim();
       if (!text) return;
-      const owner = f.querySelector('select').value;
+      const owner = f.querySelector('.owner-chip').dataset.owner;
       f.querySelector('input').value = '';
       addItem(f.dataset.section, text, owner);
       const again = grid.querySelector(`.pack-add[data-section="${f.dataset.section}"] input`);
       if (again) { again.value = ''; again.focus(); }
     });
+  });
+  const nsf = document.getElementById('new-section-form');
+  if (nsf) nsf.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = document.getElementById('new-section-name').value.trim();
+    if (!name) return;
+    addingSection = false;
+    addSection(name);
   });
   if (focusedSection) {
     const inp = grid.querySelector(`.pack-add[data-section="${focusedSection}"] input`);
@@ -238,20 +408,22 @@ function render() {
   }
 }
 
-document.getElementById('new-section-form').addEventListener('submit', e => {
-  e.preventDefault();
-  const inp = document.getElementById('new-section-name');
-  const name = inp.value.trim();
-  if (!name) return;
-  inp.value = '';
-  addSection(name);
-});
-document.querySelectorAll('.pack-filter').forEach(b => b.addEventListener('click', () => {
+document.querySelectorAll('.pack-person').forEach(b => b.addEventListener('click', () => {
   filter = b.dataset.filter;
-  document.querySelectorAll('.pack-filter').forEach(x => x.classList.toggle('active', x === b));
+  document.querySelectorAll('.pack-person').forEach(x => x.classList.toggle('active', x === b));
   render();
 }));
 document.getElementById('hide-done').addEventListener('change', e => { hideDone = e.target.checked; render(); });
+
+(function countdown() {
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const days = Math.round((TRIP_START - today) / 86400000);
+  const num = document.getElementById('days-left'), label = document.getElementById('days-label');
+  if (days > 1) { num.textContent = days; label.textContent = 'días para salir'; }
+  else if (days === 1) { num.textContent = '1'; label.textContent = 'día: ¡mañana salís!'; }
+  else if (days === 0) { num.textContent = 'Hoy'; label.textContent = 'salís hacia El Cairo'; }
+  else { num.textContent = '✈'; label.textContent = 'ya estáis de viaje'; }
+})();
 
 /* ---------- Sincronización entre dispositivos (misma nube que Gastos) ---------- */
 
@@ -259,7 +431,10 @@ const JSONBIN_ID = '6a9d3611da38895dfe3f314c';
 const JSONBIN_KEY = '$2a$10$SyL.bKAGgJ6lYQzMZgRiDunkPW7GZPWH2V5Db.rBOTPYkPyAX/IRy';
 const JSONBIN_URL = `https://api.jsonbin.io/v3/b/${JSONBIN_ID}`;
 
-function setSyncStatus(t) { const el = document.getElementById('sync-status'); if (el) el.textContent = t; }
+function setSyncStatus(state, t) {
+  const el = document.getElementById('sync-status');
+  if (el) { el.dataset.state = state; el.textContent = t; }
+}
 
 // Combina por id quedándose con la versión más reciente; lo borrado sigue borrado.
 function mergeList(a, b) {
@@ -278,16 +453,16 @@ async function syncNow() {
   if (syncing) return;
   syncing = true;
   try {
-    setSyncStatus('🔄 Sincronizando…');
+    setSyncStatus('loading', 'Sincronizando…');
     const getRes = await fetch(`${JSONBIN_URL}/latest?t=${Date.now()}`, { headers: { 'X-Bin-Meta': 'false' }, cache: 'no-store' });
     if (!getRes.ok) throw new Error('read');
     const remote = await getRes.json();
     const rp = remote.equipaje || { sections: [], items: [] };
     const local = getData();
-    const merged = {
+    const merged = withSeed({
       sections: mergeList(local.sections, rp.sections || []),
       items: mergeList(local.items, rp.items || [])
-    };
+    });
     saveData(merged);
     render();
     // Se conserva el resto de la nube (gastos) intacto
@@ -297,9 +472,9 @@ async function syncNow() {
       body: JSON.stringify({ ...remote, equipaje: merged, updatedAt: Date.now() })
     });
     if (!putRes.ok) throw new Error('write');
-    setSyncStatus('☁️ Sincronizado con Catalina y Jaume');
+    setSyncStatus('ok', 'Sincronizado');
   } catch (e) {
-    setSyncStatus('⚠️ Sin conexión — mostrando la copia guardada en este dispositivo');
+    setSyncStatus('off', 'Sin conexión · copia de este dispositivo');
   } finally {
     syncing = false;
   }
@@ -307,6 +482,8 @@ async function syncNow() {
 
 render();
 syncNow();
+const activeTab = document.querySelector('.topnav a.active');
+if (activeTab) activeTab.parentElement.parentElement.scrollLeft = 9999;
 setInterval(() => {
   // No repintar mientras se está escribiendo
   if (!(document.activeElement && document.activeElement.tagName === 'INPUT' && document.activeElement.type === 'text')) syncNow();
