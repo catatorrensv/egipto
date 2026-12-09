@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Equipaje — Egipto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <nav class="topnav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html">Egipto</a>
+      <ul>
+        <li><a class="page-link" href="index.html">Resumen</a></li>
+        <li><a class="page-link" href="viaje-a-medida.html" style="--accent: var(--carnelian)">Viaje a medida</a></li>
+        <li><a class="page-link" href="gastos.html" style="--accent: var(--malachite)">Gastos</a></li>
+        <li><a class="page-link active" href="equipaje.html" style="--accent: var(--lapis)">Equipaje</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="detail-hero" style="--accent: var(--lapis)">
+    <div class="wrap">
+      <a class="back" href="index.html">Volver al resumen</a>
+      <h1>Equipaje</h1>
+      <p class="lede">Lista de cosas a llevar, por secciones. Las cosas compartidas las lleva Catalina para los dos; la ropa y los outfits, cada uno los suyos. Marca cada cosa cuando ya la tengas.</p>
+    </div>
+  </header>
+
+  <section class="detail-section">
+    <div class="wrap" style="--accent: var(--lapis)">
+
+      <p class="sync-status" id="sync-status">🔄 Sincronizando…</p>
+
+      <div class="pack-summary">
+        <div class="pack-progress">
+          <div class="pack-progress-text"><strong id="prog-done">0</strong> de <span id="prog-total">0</span> preparadas</div>
+          <div class="pack-bar"><div class="pack-bar-fill" id="prog-bar"></div></div>
+        </div>
+        <div class="pack-filters" role="group" aria-label="Filtrar por persona">
+          <button class="pack-filter active" data-filter="todos">Todo</button>
+          <button class="pack-filter" data-filter="ambos">Compartido</button>
+          <button class="pack-filter" data-filter="cata">Catalina</button>
+          <button class="pack-filter" data-filter="jaume">Jaume</button>
+          <label class="pack-hide"><input type="checkbox" id="hide-done"> Ocultar lo que ya tengo</label>
+        </div>
+      </div>
+
+      <form class="pack-new-section" id="new-section-form">
+        <input type="text" id="new-section-name" placeholder="Nueva sección (ej: Neceser, Accesorios, Snorkel…)" aria-label="Nombre de la nueva sección">
+        <button class="btn-add" type="submit">+ Añadir sección</button>
+      </form>
+
+      <div class="pack-grid" id="pack-grid"></div>
+      <div id="empty-pack" class="empty-gastos" style="display:none;">Aún no hay secciones. Crea la primera arriba.</div>
+
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p>Toca la etiqueta de persona de cada cosa para cambiar de quién es (Compartido → Catalina → Jaume).</p>
+    </div>
+  </footer>
+
+<script>
+const PACK_KEY = 'egipto_equipaje';
+const OWNERS = ['ambos', 'cata', 'jaume'];
+const OWNER_LABELS = { ambos: 'Compartido', cata: 'Catalina', jaume: 'Jaume' };
+
+// Secciones iniciales (ids fijos para que no se dupliquen al sincronizar)
+const SEED = {
+  sections: [
+    { id: 's-documentacion', name: 'Documentación', order: 1, updatedAt: 1 },
+    { id: 's-neceser',       name: 'Neceser',       order: 2, updatedAt: 1 },
+    { id: 's-botiquin',      name: 'Botiquín',      order: 3, updatedAt: 1 },
+    { id: 's-electronica',   name: 'Electrónica',   order: 4, updatedAt: 1 },
+    { id: 's-accesorios',    name: 'Accesorios',    order: 5, updatedAt: 1 },
+    { id: 's-outfits',       name: 'Outfits',       order: 6, updatedAt: 1 }
+  ],
+  items: []
+};
+
+let filter = 'todos';
+let hideDone = false;
+
+function uid(prefix) { return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
+
+function getData() {
+  const stored = localStorage.getItem(PACK_KEY);
+  if (stored === null) { saveData(SEED); return JSON.parse(JSON.stringify(SEED)); }
+  try {
+    const d = JSON.parse(stored);
+    return { sections: d.sections || [], items: d.items || [] };
+  } catch (e) { return JSON.parse(JSON.stringify(SEED)); }
+}
+function saveData(d) { localStorage.setItem(PACK_KEY, JSON.stringify(d)); }
+
+function mutate(fn) {
+  const d = getData();
+  fn(d);
+  saveData(d);
+  render();
+  syncNow();
+}
+
+/* ---------- Acciones ---------- */
+
+function addSection(name) {
+  mutate(d => {
+    const maxOrder = d.sections.reduce((m, s) => Math.max(m, s.order || 0), 0);
+    d.sections.push({ id: uid('s-'), name, order: maxOrder + 1, updatedAt: Date.now() });
+  });
+}
+function renameSection(id) {
+  const d = getData();
+  const s = d.sections.find(x => x.id === id);
+  if (!s) return;
+  const name = prompt('Nuevo nombre de la sección:', s.name);
+  if (!name || !name.trim()) return;
+  mutate(d2 => { const s2 = d2.sections.find(x => x.id === id); s2.name = name.trim(); s2.updatedAt = Date.now(); });
+}
+function deleteSection(id) {
+  const d = getData();
+  const s = d.sections.find(x => x.id === id);
+  const n = d.items.filter(i => i.sectionId === id && !i.deleted).length;
+  if (!confirm(`¿Borrar la sección "${s.name}"${n ? ` y sus ${n} cosas` : ''}?`)) return;
+  mutate(d2 => {
+    const now = Date.now();
+    d2.sections.forEach(x => { if (x.id === id) { x.deleted = true; x.updatedAt = now; } });
+    d2.items.forEach(i => { if (i.sectionId === id) { i.deleted = true; i.updatedAt = now; } });
+  });
+}
+function addItem(sectionId, text, owner) {
+  mutate(d => d.items.push({ id: uid('i-'), sectionId, text, owner, checked: false, updatedAt: Date.now() }));
+}
+function toggleItem(id) {
+  mutate(d => { const i = d.items.find(x => x.id === id); i.checked = !i.checked; i.updatedAt = Date.now(); });
+}
+function cycleOwner(id) {
+  mutate(d => {
+    const i = d.items.find(x => x.id === id);
+    i.owner = OWNERS[(OWNERS.indexOf(i.owner) + 1) % OWNERS.length];
+    i.updatedAt = Date.now();
+  });
+}
+function deleteItem(id) {
+  mutate(d => { const i = d.items.find(x => x.id === id); i.deleted = true; i.updatedAt = Date.now(); });
+}
+
+/* ---------- Pintar ---------- */
+
+function render() {
+  const d = getData();
+  const sections = d.sections.filter(s => !s.deleted).sort((a, b) => (a.order || 0) - (b.order || 0));
+  const items = d.items.filter(i => !i.deleted);
+  const grid = document.getElementById('pack-grid');
+
+  // Recordar qué inputs estaban escritos / enfocados para no perderlos al repintar
+  const drafts = {};
+  grid.querySelectorAll('.pack-add').forEach(f => {
+    drafts[f.dataset.section] = { text: f.querySelector('input').value, owner: f.querySelector('select').value };
+  });
+  const focusedSection = document.activeElement && document.activeElement.closest('.pack-add')
+    ? document.activeElement.closest('.pack-add').dataset.section : null;
+
+  // Progreso (según el filtro de persona)
+  const scoped = items.filter(i => filter === 'todos' || i.owner === filter);
+  const done = scoped.filter(i => i.checked).length;
+  document.getElementById('prog-done').textContent = done;
+  document.getElementById('prog-total').textContent = scoped.length;
+  document.getElementById('prog-bar').style.width = scoped.length ? (done / scoped.length * 100) + '%' : '0%';
+
+  document.getElementById('empty-pack').style.display = sections.length ? 'none' : 'block';
+
+  grid.innerHTML = sections.map(s => {
+    const all = items.filter(i => i.sectionId === s.id && (filter === 'todos' || i.owner === filter));
+    const sDone = all.filter(i => i.checked).length;
+    const visible = all
+      .filter(i => !(hideDone && i.checked))
+      .sort((a, b) => OWNERS.indexOf(a.owner) - OWNERS.indexOf(b.owner));
+    const defaultOwner = filter !== 'todos' ? filter : (s.id === 's-outfits' ? 'cata' : 'ambos');
+    const draft = drafts[s.id] || { text: '', owner: defaultOwner };
+
+    const list = visible.length
+      ? `<ul class="pack-items">${visible.map(i => `
+          <li class="pack-item${i.checked ? ' done' : ''}">
+            <label class="pack-check">
+              <input type="checkbox" ${i.checked ? 'checked' : ''} onchange="toggleItem('${i.id}')">
+              <span>${esc(i.text)}</span>
+            </label>
+            <button class="owner-badge owner-${i.owner}" onclick="cycleOwner('${i.id}')" title="Cambiar de quién es">${OWNER_LABELS[i.owner]}</button>
+            <button class="btn-del" onclick="deleteItem('${i.id}')" aria-label="Borrar ${esc(i.text)}">✕</button>
+          </li>`).join('')}</ul>`
+      : `<p class="pack-empty">${all.length ? 'Todo preparado ✓' : 'Sin cosas todavía.'}</p>`;
+
+    return `
+      <div class="pack-card${all.length && sDone === all.length ? ' complete' : ''}">
+        <div class="pack-head">
+          <h3>${esc(s.name)}</h3>
+          <span class="pack-count">${sDone}/${all.length}</span>
+          <div class="pack-actions">
+            <button class="pack-icon" onclick="renameSection('${s.id}')" title="Renombrar sección" aria-label="Renombrar ${esc(s.name)}">✎</button>
+            <button class="pack-icon" onclick="deleteSection('${s.id}')" title="Borrar sección" aria-label="Borrar ${esc(s.name)}">🗑</button>
+          </div>
+        </div>
+        ${list}
+        <form class="pack-add" data-section="${s.id}">
+          <input type="text" placeholder="Añadir…" value="${esc(draft.text)}" aria-label="Añadir a ${esc(s.name)}">
+          <select aria-label="De quién es">
+            ${OWNERS.map(o => `<option value="${o}" ${draft.owner === o ? 'selected' : ''}>${OWNER_LABELS[o]}</option>`).join('')}
+          </select>
+          <button class="btn-add" type="submit">+</button>
+        </form>
+      </div>`;
+  }).join('');
+
+  grid.querySelectorAll('.pack-add').forEach(f => {
+    f.addEventListener('submit', e => {
+      e.preventDefault();
+      const text = f.querySelector('input').value.trim();
+      if (!text) return;
+      const owner = f.querySelector('select').value;
+      f.querySelector('input').value = '';
+      addItem(f.dataset.section, text, owner);
+      const again = grid.querySelector(`.pack-add[data-section="${f.dataset.section}"] input`);
+      if (again) { again.value = ''; again.focus(); }
+    });
+  });
+  if (focusedSection) {
+    const inp = grid.querySelector(`.pack-add[data-section="${focusedSection}"] input`);
+    if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+  }
+}
+
+document.getElementById('new-section-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const inp = document.getElementById('new-section-name');
+  const name = inp.value.trim();
+  if (!name) return;
+  inp.value = '';
+  addSection(name);
+});
+document.querySelectorAll('.pack-filter').forEach(b => b.addEventListener('click', () => {
+  filter = b.dataset.filter;
+  document.querySelectorAll('.pack-filter').forEach(x => x.classList.toggle('active', x === b));
+  render();
+}));
+document.getElementById('hide-done').addEventListener('change', e => { hideDone = e.target.checked; render(); });
+
+/* ---------- Sincronización entre dispositivos (misma nube que Gastos) ---------- */
+
+const JSONBIN_ID = '6a9d3611da38895dfe3f314c';
+const JSONBIN_KEY = '$2a$10$SyL.bKAGgJ6lYQzMZgRiDunkPW7GZPWH2V5Db.rBOTPYkPyAX/IRy';
+const JSONBIN_URL = `https://api.jsonbin.io/v3/b/${JSONBIN_ID}`;
+
+function setSyncStatus(t) { const el = document.getElementById('sync-status'); if (el) el.textContent = t; }
+
+// Combina por id quedándose con la versión más reciente; lo borrado sigue borrado.
+function mergeList(a, b) {
+  const map = new Map();
+  [...a, ...b].forEach(x => {
+    const ex = map.get(x.id);
+    if (!ex) { map.set(x.id, x); return; }
+    const newer = (x.updatedAt || 0) >= (ex.updatedAt || 0) ? x : ex;
+    map.set(x.id, (ex.deleted || x.deleted) ? { ...newer, deleted: true } : newer);
+  });
+  return Array.from(map.values());
+}
+
+let syncing = false;
+async function syncNow() {
+  if (syncing) return;
+  syncing = true;
+  try {
+    setSyncStatus('🔄 Sincronizando…');
+    const getRes = await fetch(`${JSONBIN_URL}/latest?t=${Date.now()}`, { headers: { 'X-Bin-Meta': 'false' }, cache: 'no-store' });
+    if (!getRes.ok) throw new Error('read');
+    const remote = await getRes.json();
+    const rp = remote.equipaje || { sections: [], items: [] };
+    const local = getData();
+    const merged = {
+      sections: mergeList(local.sections, rp.sections || []),
+      items: mergeList(local.items, rp.items || [])
+    };
+    saveData(merged);
+    render();
+    // Se conserva el resto de la nube (gastos) intacto
+    const putRes = await fetch(JSONBIN_URL, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', 'X-Master-Key': JSONBIN_KEY },
+      body: JSON.stringify({ ...remote, equipaje: merged, updatedAt: Date.now() })
+    });
+    if (!putRes.ok) throw new Error('write');
+    setSyncStatus('☁️ Sincronizado con Catalina y Jaume');
+  } catch (e) {
+    setSyncStatus('⚠️ Sin conexión — mostrando la copia guardada en este dispositivo');
+  } finally {
+    syncing = false;
+  }
+}
+
+render();
+syncNow();
+setInterval(() => {
+  // No repintar mientras se está escribiendo
+  if (!(document.activeElement && document.activeElement.tagName === 'INPUT' && document.activeElement.type === 'text')) syncNow();
+}, 20000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') syncNow(); });
+</script>
+
+</body>
+</html>

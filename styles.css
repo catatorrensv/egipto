@@ -455,3 +455,125 @@ footer p { color: var(--ink-soft); font-size: 0.88rem; margin: 0; }
 }
 .day-details .meals { margin: 12px 0 0; font-size: 0.88rem; color: var(--ink-soft); }
 .day-details .meals strong { color: var(--ink); }
+
+/* ---------- EQUIPAJE ---------- */
+
+.pack-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 28px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 16px 18px;
+  margin-bottom: 18px;
+}
+.pack-progress { flex: 1 1 220px; }
+.pack-progress-text { font-size: 0.92rem; margin-bottom: 8px; }
+.pack-progress-text strong { font-family: 'Fraunces', serif; font-size: 1.4rem; color: var(--accent); }
+.pack-bar { height: 8px; background: var(--paper-deep); border-radius: 4px; overflow: hidden; }
+.pack-bar-fill { height: 100%; width: 0; background: var(--accent); transition: width 0.3s ease; }
+
+.pack-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.pack-filter {
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+  padding: 6px 12px;
+  font: 500 0.85rem 'Archivo', sans-serif;
+  cursor: pointer;
+  border-radius: 16px;
+}
+.pack-filter:hover { color: var(--ink); border-color: var(--ink); }
+.pack-filter.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.pack-hide { font-size: 0.85rem; color: var(--ink-soft); margin-left: 8px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+
+.pack-new-section { display: flex; gap: 10px; margin-bottom: 22px; }
+.pack-new-section input {
+  flex: 1;
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 10px 12px;
+  font: 0.95rem 'Archivo', sans-serif;
+  color: var(--ink);
+  outline: none;
+}
+.pack-new-section input:focus { border-color: var(--accent); }
+.pack-new-section .btn-add { width: auto; padding: 10px 18px; }
+
+.pack-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+.pack-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--accent);
+  padding: 14px 16px 16px;
+}
+.pack-card.complete { border-top-color: var(--malachite); }
+.pack-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+.pack-head h3 { font-size: 1.1rem; }
+.pack-count { font-size: 0.8rem; color: var(--ink-soft); font-weight: 600; }
+.pack-card.complete .pack-count { color: var(--malachite); }
+.pack-actions { margin-left: auto; display: flex; gap: 2px; }
+.pack-icon {
+  background: none;
+  border: none;
+  color: var(--ink-soft);
+  cursor: pointer;
+  font-size: 0.9rem;
+  padding: 2px 6px;
+  opacity: 0.6;
+}
+.pack-icon:hover { opacity: 1; color: var(--ink); }
+
+.pack-items { list-style: none; margin: 0 0 10px; padding: 0; }
+.pack-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+}
+.pack-item:last-child { border-bottom: none; }
+.pack-check { flex: 1; display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 0.94rem; min-width: 0; }
+.pack-check input { width: 18px; height: 18px; accent-color: var(--accent); flex-shrink: 0; cursor: pointer; }
+.pack-check span { overflow-wrap: anywhere; }
+.pack-item.done .pack-check span { text-decoration: line-through; color: var(--ink-soft); }
+.pack-item .btn-del { padding: 2px 7px; font-size: 0.72rem; }
+.pack-empty { font-size: 0.88rem; color: var(--ink-soft); font-style: italic; margin: 0 0 10px; }
+
+.owner-badge {
+  border: none;
+  cursor: pointer;
+  font: 600 0.7rem 'Archivo', sans-serif;
+  padding: 3px 9px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+.owner-ambos { background: #eae6da; color: #55636b; }
+.owner-cata  { background: #f5e0dd; color: #a23e33; }
+.owner-jaume { background: #e2ecf2; color: #2d5d7b; }
+
+.pack-add { display: flex; gap: 6px; }
+.pack-add input, .pack-add select {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 7px 9px;
+  font: 0.88rem 'Archivo', sans-serif;
+  color: var(--ink);
+  outline: none;
+  min-width: 0;
+}
+.pack-add input { flex: 1; }
+.pack-add input:focus, .pack-add select:focus { border-color: var(--accent); }
+.pack-add .btn-add { width: auto; padding: 6px 12px; }
+
+@media (max-width: 520px) {
+  .pack-new-section { flex-direction: column; }
+  .pack-grid { grid-template-columns: 1fr; }
+}

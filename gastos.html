@@ -18,6 +18,7 @@
         <li><a class="page-link" href="index.html">Resumen</a></li>
         <li><a class="page-link" href="viaje-a-medida.html" style="--accent: var(--carnelian)">Viaje a medida</a></li>
         <li><a class="page-link active" href="gastos.html" style="--accent: var(--malachite)">Gastos</a></li>
+        <li><a class="page-link" href="equipaje.html" style="--accent: var(--lapis)">Equipaje</a></li>
       </ul>
     </div>
   </nav>
@@ -323,7 +324,7 @@ async function syncNow() {
     const putRes = await fetch(JSONBIN_URL, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json', 'X-Master-Key': JSONBIN_KEY },
-      body: JSON.stringify({ gastos: merged, updatedAt: Date.now() })
+      body: JSON.stringify({ ...remoteData, gastos: merged, updatedAt: Date.now() })
     });
     if (!putRes.ok) throw new Error('No se pudo guardar en la nube');
 
