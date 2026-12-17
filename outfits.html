@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Outfits — Egipto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261217b">
+</head>
+<body class="fit-page">
+
+  <nav class="topnav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html">Egipto</a>
+      <ul>
+        <li><a class="page-link" href="index.html">Resumen</a></li>
+        <li><a class="page-link" href="viaje-a-medida.html" style="--accent: var(--carnelian)">Viaje a medida</a></li>
+        <li><a class="page-link" href="gastos.html" style="--accent: var(--malachite)">Gastos</a></li>
+        <li><a class="page-link" href="equipaje.html" style="--accent: var(--lapis)">Equipaje</a></li>
+        <li><a class="page-link active" href="outfits.html" style="--accent: var(--plum)">Outfits</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="page-hero" style="--accent: var(--plum)">
+    <div class="wrap page-hero-inner">
+      <div>
+        <p class="kicker">Día a día</p>
+        <h1>Outfits</h1>
+        <p class="lede">El plan de cada día, con el tiempo y lo que conviene tener en cuenta para vestirse. Escribid debajo qué os vais a poner.</p>
+      </div>
+      <div class="fit-who" role="group" aria-label="De quién son los outfits">
+        <span class="fit-who-label">Estoy escribiendo como</span>
+        <div class="fit-who-btns">
+          <button class="fit-who-btn" data-who="cata" style="--who: var(--carnelian)">Catalina</button>
+          <button class="fit-who-btn" data-who="jaume" style="--who: var(--lapis)">Jaume</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap fit-main" style="--accent: var(--plum)">
+    <div class="fit-toolbar">
+      <span class="fit-progress" id="fit-progress"></span>
+      <span class="pack-sync" id="sync-status" data-state="loading">Sincronizando…</span>
+    </div>
+    <ol class="fit-days" id="fit-days"></ol>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Se guarda solo y se sincroniza entre los móviles de Catalina y Jaume. Las temperaturas son medias de diciembre y enero: mirad la sección del tiempo en <a href="equipaje.html#clima">Equipaje</a>.</p>
+    </div>
+  </footer>
+
+<script>
+const FIT_KEY = 'egipto_outfits';
+const WHO_KEY = 'egipto_outfits_who';
+const NAMES = { cata: 'Catalina', jaume: 'Jaume' };
+
+// Etiquetas: tipo → clase de color
+// frio, sol, templo, andar, agua, fiesta, viaje
+const DAYS = [
+  { date: '2026-12-24', wd: 'Jueves', title: 'Vuelo a El Cairo', place: 'Palma → Barcelona → El Cairo', min: 11, max: 21,
+    plan: ['13:45 sale el vuelo de Palma, escala en Barcelona', '21:10 llegada a El Cairo, traslado y check-in en Lacasa Zamalek'],
+    tags: [['viaje', 'Día de avión'], ['frio', 'Llegada de noche, fresco']],
+    tip: 'Algo cómodo para el avión y una capa a mano: en Palma hace frío y en El Cairo se llega de noche.' },
+  { date: '2026-12-25', wd: 'Viernes', title: 'Giza, Menfis y Saqqara', place: 'El Cairo', min: 11, max: 21,
+    plan: ['8:00 salida del tour, 8 horas', 'Pirámides de Giza, la Esfinge, Menfis y Saqqara'],
+    tags: [['andar', 'Mucho caminar'], ['sol', 'Sol y arena'], ['frio', 'Mañana fresca']],
+    tip: 'Zapatillas cerradas (hay arena y piedras), gafas y gorra. Por la mañana una capa que se pueda quitar.' },
+  { date: '2026-12-26', wd: 'Sábado', title: 'Tour por El Cairo', place: 'El Cairo', min: 11, max: 21,
+    plan: ['7:00 salida del tour, 8 horas, con entradas', 'Visitas por la ciudad'],
+    tags: [['templo', 'Hombros y rodillas'], ['andar', 'Mucho caminar'], ['frio', 'Salida a las 7:00']],
+    tip: 'Si se entra en alguna mezquita: hombros y rodillas cubiertos y un pañuelo para el pelo.' },
+  { date: '2026-12-27', wd: 'Domingo', title: 'Al desierto Blanco', place: 'Bahariya y desierto Blanco', min: 7, max: 21,
+    plan: ['Check-out en El Cairo', '7:00 salida hacia el desierto', 'Noche en campamento bajo las estrellas'],
+    tags: [['frio', 'La noche más fría'], ['sol', 'Arena y polvo'], ['viaje', 'Muchas horas en coche']],
+    tip: 'De día capas ligeras; para la noche forro polar, chaqueta, gorro, braga de cuello y calcetines gordos. La ropa acabará con arena.' },
+  { date: '2026-12-28', wd: 'Lunes', title: 'Mañana en el desierto y vuelta', place: 'Desierto → Guiza', min: 7, max: 21,
+    plan: ['Mañana en el desierto', 'Regreso a El Cairo por la tarde', 'Noche en el Amon Ra Boutique Hotel, frente a las pirámides'],
+    tags: [['frio', 'Amanecer frío'], ['viaje', 'Muchas horas en coche']],
+    tip: 'Se amanece con frío en el campamento. Algo cómodo para el coche y, si queréis, algo más bonito para la noche con vistas a las pirámides.' },
+  { date: '2026-12-29', wd: 'Martes', title: 'Asuán y embarque', place: 'El Cairo → Asuán · crucero', min: 7, max: 24,
+    plan: ['Recogida temprano y vuelo a Asuán (1 h 30 min)', 'Presa Alta, Obelisco Inacabado y Templo de Filae (en lancha)', 'Embarque, almuerzo y cena a bordo'],
+    tags: [['viaje', 'Vuelo temprano'], ['templo', 'Templos'], ['agua', 'Lancha'], ['sol', 'Más calor de día']],
+    tip: 'Capas: madrugón fresco y mediodía cálido en Asuán. Para la lancha a Filae, algo que abrigue del viento.' },
+  { date: '2026-12-30', wd: 'Miércoles', title: 'Abu Simbel y Kom Ombo', place: 'Crucero por el Nilo', min: 7, max: 24,
+    plan: ['4:00 salida con la caja de desayuno, unas 4 h en furgoneta', 'Templos de Ramsés II y Nefertari', 'Almuerzo a bordo y templo de Kom Ombo por la tarde'],
+    tags: [['frio', 'Salida a las 4:00'], ['sol', 'Sol a mediodía'], ['templo', 'Templos']],
+    tip: 'Sales a oscuras y con frío, y a mediodía pega el sol: forro polar o chaqueta encima de algo ligero, y gafas y gorra.' },
+  { date: '2026-12-31', wd: 'Jueves', title: 'Edfu y Nochevieja a bordo', place: 'Crucero por el Nilo', min: 7, max: 23,
+    plan: ['Templo de Edfu, en calesa, después del desayuno', 'Tarde navegando por el Nilo', 'Cena de Nochevieja en el barco 🎉', 'Dejar las maletas hechas: al día siguiente se sale muy temprano'],
+    tags: [['fiesta', 'Nochevieja'], ['templo', 'Templo'], ['frio', 'Noche fresca en cubierta']],
+    tip: 'Look de Nochevieja para la cena, con algo para abrigarse si salís a cubierta. Dejad preparada la ropa del globo para la mañana.' },
+  { date: '2027-01-01', wd: 'Viernes', title: 'Globo al amanecer y Luxor', place: 'Luxor → Sahl Hasheesh', min: 7, max: 23,
+    plan: ['Madrugón: maletas en recepción antes del globo', 'Globo aerostático al amanecer', 'Valle de los Reyes, Hatshepsut, Colosos de Memnón, Karnak y Templo de Luxor', '15:00 fin en el Winter Palace Hotel y unas 4 h de coche a Sahl Hasheesh'],
+    tags: [['frio', 'Amanecer frío'], ['andar', 'Día larguísimo'], ['templo', 'Templos'], ['viaje', 'Coche por la tarde']],
+    tip: 'Para el globo, capas, calzado cerrado (se aterriza en campos, a veces con barro) y gorra, porque el quemador da calor arriba. Lo que llevéis puesto os acompaña todo el día, porque las maletas van aparte.' },
+  { date: '2027-01-02', wd: 'Sábado', title: 'Playa y quad con estrellas', place: 'Sahl Hasheesh', min: 14, max: 21,
+    plan: ['Día de playa en el hotel (todo incluido)', 'Quad por el desierto de Hurghada, con estrellas, cena y espectáculo'],
+    tags: [['agua', 'Playa'], ['sol', 'Polvo en el quad'], ['frio', 'Noche en el desierto']],
+    tip: 'Bañador y sudadera para la brisa de la tarde. Para el quad, ropa que se pueda ensuciar, gafas y braga de cuello; si es de noche, chaqueta.' },
+  { date: '2027-01-03', wd: 'Domingo', title: 'Snorkel en Isla Giftun', place: 'Mar Rojo', min: 14, max: 21,
+    plan: ['Recogida en el hotel y barco a la Isla Giftun', 'Snorkel en dos zonas y almuerzo buffet a bordo', '8 horas en total'],
+    tags: [['agua', 'Barco y snorkel'], ['sol', 'Sol fuerte']],
+    tip: 'Bañador puesto, camiseta de licra si sois frioleros, sudadera para el barco, toalla, gorra y crema solar.' },
+  { date: '2027-01-04', wd: 'Lunes', title: 'Vuelta a casa', place: 'Sahl Hasheesh → El Cairo → Palma', min: 14, max: 21,
+    plan: ['Check-out a las 12:00', '22:30 vuelo de El Cairo a Barcelona', '07:45 llegada a Palma (5/1)'],
+    tags: [['viaje', 'Día de viaje'], ['frio', 'Llegada a Palma de madrugada']],
+    tip: 'Algo cómodo para el viaje largo y abrigo a mano: en Palma se llega de madrugada y en pleno enero.' }
+];
+
+let who = localStorage.getItem(WHO_KEY) || 'cata';
+
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
+
+function getData() {
+  try {
+    const d = JSON.parse(localStorage.getItem(FIT_KEY));
+    return { cata: (d && d.cata) || {}, jaume: (d && d.jaume) || {} };
+  } catch (e) { return { cata: {}, jaume: {} }; }
+}
+function saveData(d) { localStorage.setItem(FIT_KEY, JSON.stringify(d)); }
+
+function dayLabel(iso) {
+  const [y, m, d] = iso.split('-').map(Number);
+  return { d, m: ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][m - 1] };
+}
+
+function render() {
+  const data = getData();
+  const other = who === 'cata' ? 'jaume' : 'cata';
+  const list = document.getElementById('fit-days');
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+
+  document.querySelectorAll('.fit-who-btn').forEach(b => b.classList.toggle('active', b.dataset.who === who));
+  const done = DAYS.filter(x => (data[who][x.date] && data[who][x.date].text || '').trim()).length;
+  document.getElementById('fit-progress').innerHTML = `<strong>${done} de ${DAYS.length}</strong> días con outfit de ${NAMES[who]}`;
+
+  list.innerHTML = DAYS.map((x, n) => {
+    const dl = dayLabel(x.date);
+    const [yy, mm, dd] = x.date.split('-').map(Number);
+    const isToday = new Date(yy, mm - 1, dd).getTime() === today.getTime();
+    const mine = (data[who][x.date] && data[who][x.date].text) || '';
+    const theirs = (data[other][x.date] && data[other][x.date].text) || '';
+    return `
+      <li class="fit-day${isToday ? ' today' : ''}" id="d-${x.date}">
+        <div class="fit-date">
+          <span class="fit-n">Día ${n + 1}</span>
+          <span class="fit-dd">${dl.d}</span>
+          <span class="fit-mm">${dl.m}</span>
+          <span class="fit-wd">${x.wd}</span>
+        </div>
+        <div class="fit-card">
+          <div class="fit-plan">
+            <p class="fit-place">${esc(x.place)}</p>
+            <h2>${esc(x.title)}</h2>
+            <ul class="fit-steps">${x.plan.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+            <div class="fit-tags">
+              <span class="fit-temp" title="Mínima y máxima medias">${x.min}° – ${x.max}°</span>
+              ${x.tags.map(([k, t]) => `<span class="fit-tag fit-${k}">${esc(t)}</span>`).join('')}
+            </div>
+            <p class="fit-tip">${esc(x.tip)}</p>
+          </div>
+          <div class="fit-wear" style="--who: ${who === 'cata' ? 'var(--carnelian)' : 'var(--lapis)'}">
+            <label for="o-${x.date}">Outfit de ${NAMES[who]}</label>
+            <textarea id="o-${x.date}" data-date="${x.date}" rows="4" placeholder="Qué te vas a poner…">${esc(mine)}</textarea>
+            ${theirs.trim() ? `<p class="fit-other"><strong>${NAMES[other]}:</strong> ${esc(theirs)}</p>` : ''}
+          </div>
+        </div>
+      </li>`;
+  }).join('');
+
+  list.querySelectorAll('textarea').forEach(t => {
+    autosize(t);
+    t.addEventListener('input', () => {
+      autosize(t);
+      const d = getData();
+      d[who][t.dataset.date] = { text: t.value, updatedAt: Date.now() };
+      saveData(d);
+      const doneNow = DAYS.filter(x => (d[who][x.date] && d[who][x.date].text || '').trim()).length;
+      document.getElementById('fit-progress').innerHTML = `<strong>${doneNow} de ${DAYS.length}</strong> días con outfit de ${NAMES[who]}`;
+      clearTimeout(saveTimer);
+      setSyncStatus('loading', 'Guardando…');
+      saveTimer = setTimeout(syncNow, 1200);
+    });
+    t.addEventListener('blur', () => { clearTimeout(saveTimer); syncNow(); });
+  });
+}
+let saveTimer;
+function autosize(t) { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; }
+
+document.querySelectorAll('.fit-who-btn').forEach(b => b.addEventListener('click', () => {
+  who = b.dataset.who;
+  localStorage.setItem(WHO_KEY, who);
+  render();
+}));
+
+/* ---------- Sincronización (misma nube que Gastos y Equipaje) ---------- */
+
+const JSONBIN_ID = '6a9d3611da38895dfe3f314c';
+const JSONBIN_KEY = '$2a$10$SyL.bKAGgJ6lYQzMZgRiDunkPW7GZPWH2V5Db.rBOTPYkPyAX/IRy';
+const JSONBIN_URL = `https://api.jsonbin.io/v3/b/${JSONBIN_ID}`;
+
+function setSyncStatus(state, t) {
+  const el = document.getElementById('sync-status');
+  if (el) { el.dataset.state = state; el.textContent = t; }
+}
+
+// Por persona y día se queda la versión más reciente
+function mergePerson(a, b) {
+  const out = { ...a };
+  Object.entries(b || {}).forEach(([k, v]) => {
+    if (!out[k] || (v.updatedAt || 0) > (out[k].updatedAt || 0)) out[k] = v;
+  });
+  return out;
+}
+
+let syncing = false;
+async function syncNow() {
+  if (syncing) return;
+  syncing = true;
+  try {
+    setSyncStatus('loading', 'Sincronizando…');
+    const getRes = await fetch(`${JSONBIN_URL}/latest?t=${Date.now()}`, { headers: { 'X-Bin-Meta': 'false' }, cache: 'no-store' });
+    if (!getRes.ok) throw new Error('read');
+    const remote = await getRes.json();
+    const ro = remote.outfits || {};
+    const local = getData();
+    const merged = { cata: mergePerson(local.cata, ro.cata), jaume: mergePerson(local.jaume, ro.jaume) };
+    saveData(merged);
+    // No repintar mientras se escribe: solo se actualiza lo de la otra persona
+    if (!(document.activeElement && document.activeElement.tagName === 'TEXTAREA')) render();
+    const putRes = await fetch(JSONBIN_URL, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', 'X-Master-Key': JSONBIN_KEY },
+      body: JSON.stringify({ ...remote, outfits: merged, updatedAt: Date.now() })
+    });
+    if (!putRes.ok) throw new Error('write');
+    setSyncStatus('ok', 'Sincronizado');
+  } catch (e) {
+    setSyncStatus('off', 'Sin conexión · copia de este dispositivo');
+  } finally {
+    syncing = false;
+  }
+}
+
+render();
+syncNow();
+const activeTab = document.querySelector('.topnav a.active');
+if (activeTab) activeTab.parentElement.parentElement.scrollLeft = 9999;
+// Durante el viaje, ir directamente al día de hoy
+const todayEl = document.querySelector('.fit-day.today');
+if (todayEl && !location.hash) todayEl.scrollIntoView({ block: 'start' });
+setInterval(() => { if (!(document.activeElement && document.activeElement.tagName === 'TEXTAREA')) syncNow(); }, 20000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') syncNow(); });
+</script>
+
+</body>
+</html>
