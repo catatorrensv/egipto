@@ -963,3 +963,13 @@ button.pack-newcard:hover { background: rgba(45, 93, 123, 0.06); border-color: v
   .wx-range { margin: 4px 0 2px; }
   .wx-layers { grid-template-columns: 1fr; }
 }
+.wx-update {
+  margin: 14px 0 0; max-width: 74ch;
+  padding: 10px 14px;
+  background: rgba(45, 93, 123, 0.08);
+  border-left: 3px solid var(--lapis);
+  border-radius: 8px;
+  font-size: 0.86rem; color: var(--ink-soft);
+}
+.wx-update strong { color: var(--lapis); }
+.wx-update a { font-size: 0.75rem; color: var(--ink-soft); }
